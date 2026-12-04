@@ -1,0 +1,745 @@
+/* Responsive layout layer for Natours.
+   Loaded after style.css so the rules below can refine the original desktop layout. */
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+img,
+svg,
+video {
+  max-width: 100%;
+}
+
+.container {
+  width: calc(100% - 4rem);
+  max-width: 120rem;
+}
+
+.section-header {
+  min-height: 32rem;
+}
+
+.picture-box {
+  flex: 1;
+  min-width: 0;
+}
+
+.form--twofactor {
+  display: none;
+}
+
+.form__helper {
+  font-size: 1.3rem;
+  color: #777;
+  margin-top: 0.6rem;
+}
+
+.form__footer,
+.text-notice {
+  text-align: center;
+  margin-top: 1.5rem;
+}
+
+.text-notice--small {
+  font-size: 1.3rem;
+  margin-top: 1rem;
+}
+
+.form__actions,
+.admin-form-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+}
+
+.form__actions .btn,
+.admin-form-row .btn {
+  margin: 0;
+}
+
+.admin-form-row .form__group {
+  flex: 1 1 18rem;
+  min-width: 0;
+  margin: 0;
+}
+
+.admin-page {
+  max-width: 120rem;
+  margin: 0 auto;
+  padding: 4rem 2rem;
+}
+
+.admin-panel {
+  background-color: #fff;
+  padding: 2rem;
+  border-radius: 5px;
+  margin-bottom: 2rem;
+  box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.06);
+}
+
+.admin-meta {
+  margin-bottom: 1rem;
+}
+
+.admin-subheading {
+  font-size: 1.8rem;
+  margin-top: 2rem;
+}
+
+.admin-list {
+  list-style: none;
+  padding-left: 0;
+  margin-bottom: 1.5rem;
+}
+
+.admin-list__item {
+  margin-bottom: 0.75rem;
+}
+
+.admin-toggle {
+  cursor: pointer;
+  margin-bottom: 1rem;
+}
+
+.admin-delete {
+  margin-top: 1.5rem;
+}
+
+.admin-list .admin-delete,
+.form__actions .admin-delete {
+  margin-top: 0;
+  margin-left: 1rem;
+}
+
+.content-empty {
+  grid-column: 1 / -1;
+  text-align: center;
+}
+
+.my-review__title {
+  position: static;
+  width: 100%;
+  text-align: left;
+  color: #55c57a;
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.reviews__form-container {
+  max-width: 80rem;
+  margin: 3rem auto 0;
+  background-color: #fff;
+  padding: 2.5rem;
+  border-radius: 5px;
+}
+
+.my-review {
+  margin: 0 0 2rem;
+}
+
+.form__input {
+  max-width: 100%;
+}
+
+.btn--red {
+  background-color: #eb4d4b;
+  color: #fff;
+}
+
+.btn--like {
+  margin: 2rem 0;
+  background-color: #fff;
+  color: #55c57a;
+  border: 1px solid #55c57a;
+}
+
+@media only screen and (max-width: 75em) {
+  body {
+    padding: 2rem;
+  }
+
+  .main {
+    padding: 6rem 4rem;
+  }
+
+  .header {
+    padding: 0 3rem;
+  }
+
+  .nav__el:not(:last-child) {
+    margin-right: 2rem;
+  }
+
+  .card-container {
+    grid-gap: 4rem 3rem;
+  }
+
+  .footer {
+    padding: 5rem 3rem 2.5rem;
+  }
+}
+
+@media only screen and (max-width: 62.5em) {
+  :root {
+    --section-rotate: 6vw;
+  }
+
+  .header {
+    height: auto;
+    min-height: 8rem;
+    padding: 1.5rem 3rem;
+    gap: 1rem;
+  }
+
+  .nav--tours,
+  .nav--user {
+    flex: none;
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .nav--tours {
+    margin-bottom: 0;
+  }
+
+  .nav__el:not(:last-child) {
+    margin-right: 2rem;
+    margin-bottom: 0;
+  }
+
+  .nav__search {
+    width: 100%;
+    max-width: 32rem;
+    margin-bottom: 0;
+  }
+
+  .nav__search-input,
+  .nav__search-input:focus {
+    width: 100%;
+  }
+
+  .heading-box {
+    width: 100%;
+    top: 50%;
+    bottom: auto;
+  }
+
+  .heading-primary {
+    width: 100%;
+    font-size: 4rem;
+  }
+
+  .heading-box__group {
+    flex-wrap: wrap;
+    gap: 0.5rem 2rem;
+  }
+
+  .section-description {
+    flex-direction: column;
+  }
+
+  .section-description > * {
+    flex: none;
+    width: 100%;
+    padding: 6rem 5vw 4rem;
+  }
+
+  .description-box .description {
+    margin-right: 0;
+  }
+
+  .section-pictures {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .picture-box__img {
+    height: 100%;
+    padding: 0;
+  }
+
+  .section-map {
+    height: 45rem;
+  }
+
+  .reviews__card {
+    width: 28rem;
+    padding: 3rem;
+  }
+
+  .section-cta {
+    padding: 8rem 2rem;
+  }
+
+  .cta {
+    max-width: 100%;
+    padding: 6rem 4rem 6rem 18rem;
+  }
+
+  .card-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .card .heading-tertirary {
+    font-size: 2.2rem;
+  }
+
+  .user-view {
+    flex-direction: column;
+  }
+
+  .user-view__menu {
+    flex: none;
+    padding: 3rem 0;
+  }
+
+  .side-nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+    padding: 0 3rem;
+  }
+
+  .side-nav li {
+    margin: 0;
+  }
+
+  .side-nav a:link,
+  .side-nav a:visited {
+    padding: 1rem 1.5rem;
+  }
+
+  .side-nav svg {
+    margin-right: 1rem;
+  }
+
+  .admin-nav__heading {
+    margin: 0 3rem 1rem;
+  }
+
+  .user-view__content {
+    padding: 4rem 0;
+  }
+
+  .user-view__form-container {
+    max-width: none;
+    padding: 0 3rem;
+  }
+
+  .login-form {
+    max-width: 100%;
+    padding: 4rem 3rem;
+  }
+}
+
+@media only screen and (max-width: 50em) {
+  .nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem 2rem;
+  }
+
+  .nav__search {
+    flex: 1 1 28rem;
+    width: auto;
+    max-width: 32rem;
+  }
+
+  .footer {
+    padding: 4rem 2rem 2rem;
+  }
+
+  .cta {
+    padding: 5rem 3rem;
+  }
+
+  .cta__img {
+    display: none;
+  }
+
+  .cta__content {
+    grid-template-columns: 1fr;
+    grid-auto-flow: row;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .cta .form--book-tour {
+    width: 100%;
+    max-width: 42rem;
+  }
+
+  .cta .span-all-rows {
+    grid-row: auto;
+    width: 100%;
+  }
+
+  .cta__text {
+    font-size: 1.8rem;
+  }
+
+  .reviews {
+    padding: 3rem 0;
+    grid-column-gap: 3rem;
+  }
+}
+
+@media only screen and (max-width: 43.75em) {
+  .card-container {
+    grid-template-columns: 1fr;
+  }
+
+  .card__picture {
+    height: 20rem;
+  }
+
+  .card__details {
+    grid-template-columns: 1fr;
+  }
+
+  .card__footer {
+    grid-template-columns: 1fr;
+  }
+
+  .card__ratings,
+  .card__footer .btn,
+  .card__footer .btn-small {
+    grid-row: auto;
+  }
+
+  .card__footer .btn,
+  .card__footer .btn-small {
+    justify-self: stretch;
+    text-align: center;
+  }
+
+  .section-pictures {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .picture-box:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .section-map {
+    height: 38rem;
+  }
+
+  .admin-page {
+    padding: 3rem 1.5rem;
+  }
+
+  .admin-panel {
+    padding: 1.5rem;
+  }
+}
+
+@media only screen and (max-width: 37.5em) {
+  :root {
+    --section-rotate: 4rem;
+  }
+
+  body {
+    padding: 1rem;
+  }
+
+  .main {
+    padding: 3rem 1.5rem;
+  }
+
+  .header {
+    gap: 0.6rem;
+    padding: 1rem 1.2rem;
+  }
+
+  .header__logo {
+    margin-bottom: 0;
+  }
+
+  .header__logo img {
+    height: 3rem;
+  }
+
+  .nav--tours,
+  .nav--user {
+    flex: none;
+    width: 100%;
+  }
+
+  .nav__el,
+  .nav__el:link,
+  .nav__el:visited {
+    font-size: 1.3rem;
+  }
+
+  .nav__el:not(:last-child) {
+    margin: 0 1rem 0 0;
+  }
+
+  .nav__el--cta {
+    padding: 0.7rem 1.6rem;
+  }
+
+  .nav__search {
+    flex: 1 1 auto;
+    max-width: none;
+    margin-bottom: 0;
+  }
+
+  .nav__search-btn {
+    margin-right: 0.4rem;
+  }
+
+  .nav__search-input {
+    font-size: 1.3rem;
+    padding-bottom: 1px;
+  }
+
+  .section-header {
+    height: 30rem;
+    min-height: 30rem;
+  }
+
+  .heading-primary {
+    font-size: 3.2rem;
+  }
+
+  .heading-box {
+    top: 45%;
+  }
+
+  .heading-box__detail {
+    font-size: 1.2rem;
+  }
+
+  .heading-box__detail:not(:last-child) {
+    margin-right: 0;
+  }
+
+  .section-description > * {
+    padding: 4.5rem 2rem 3rem;
+  }
+
+  .overview-box__detail {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .overview-box__label {
+    min-width: 9rem;
+  }
+
+  .section-pictures {
+    grid-template-columns: 1fr;
+  }
+
+  .picture-box:last-child {
+    grid-column: auto;
+  }
+
+  .picture-box__img {
+    height: 24rem;
+  }
+
+  .section-map {
+    height: 30rem;
+  }
+
+  .reviews__card {
+    width: 28rem;
+    padding: 2.5rem;
+  }
+
+  .reviews__form-container {
+    width: auto;
+    padding: 2rem;
+    margin: 2rem 1.5rem 0;
+  }
+
+  .section-cta {
+    padding: 6rem 1.5rem;
+  }
+
+  .cta {
+    padding: 4rem 2rem;
+    border-radius: 1.5rem;
+  }
+
+  .cta__content {
+    gap: 1rem;
+  }
+
+  .cta__text {
+    font-size: 1.7rem;
+  }
+
+  .user-view__menu {
+    padding: 2rem 0;
+  }
+
+  .side-nav {
+    grid-template-columns: 1fr;
+    padding: 0 1.5rem;
+  }
+
+  .admin-nav__heading {
+    margin: 0 1.5rem 1rem;
+  }
+
+  .user-view__content {
+    padding: 3rem 0;
+  }
+
+  .user-view__form-container {
+    padding: 0 1.5rem;
+  }
+
+  .form__group.right {
+    text-align: left !important;
+  }
+
+  .form__photo-upload {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .form__user-photo {
+    margin-right: 0;
+  }
+
+  .form__photo-upload .form__input[type='file'] {
+    flex: none;
+    width: 100%;
+    padding: 1rem;
+  }
+
+  .btn,
+  .btn:link,
+  .btn:visited,
+  .btn-small,
+  .btn-small:link,
+  .btn-small:visited {
+    width: 100%;
+    max-width: 100%;
+    white-space: normal;
+  }
+
+  .login-form {
+    padding: 3rem 2rem;
+  }
+
+  .form__label {
+    font-size: 1.5rem;
+  }
+
+  .admin-page {
+    padding: 3rem 1rem;
+  }
+
+  .admin-panel {
+    padding: 1.5rem;
+  }
+
+  .admin-form-row,
+  .form__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .admin-delete,
+  .admin-list .admin-delete,
+  .form__actions .admin-delete {
+    margin: 1rem 0 0;
+  }
+
+  .my-review__title {
+    font-size: 1.8rem;
+  }
+
+  .alert {
+    left: 1rem;
+    right: 1rem;
+    width: auto;
+    transform: none;
+    padding: 1.2rem 1.5rem;
+    font-size: 1.5rem;
+  }
+
+  .error {
+    position: static;
+    transform: none;
+    max-width: none;
+    margin: 4rem auto;
+    padding: 0 1rem;
+  }
+
+  .error__title {
+    flex-direction: column;
+  }
+
+  .error__emoji {
+    margin: 1rem 0 0;
+  }
+
+  .error__msg {
+    font-size: 1.8rem;
+  }
+
+  .footer {
+    padding: 4rem 1.5rem 2rem;
+  }
+
+  .footer__nav {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .footer__nav li {
+    margin: 0.5rem 1rem;
+  }
+
+  .content-empty {
+    padding: 0 1rem;
+  }
+}
+
+@media only screen and (max-width: 25em) {
+  .heading-primary {
+    font-size: 2.8rem;
+  }
+
+  .heading-box__group {
+    flex-direction: column;
+  }
+
+  .heading-box__detail:not(:last-child) {
+    margin-right: 0;
+  }
+
+  .card__picture {
+    height: 18rem;
+  }
+
+  .section-map {
+    height: 26rem;
+  }
+
+  .btn,
+  .btn:link,
+  .btn:visited,
+  .btn-small,
+  .btn-small:link,
+  .btn-small:visited {
+    padding: 1.2rem 1.5rem;
+    font-size: 1.3rem;
+  }
+}

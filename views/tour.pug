@@ -1,0 +1,168 @@
+extends base
+
+include _reviewCard
+
+block append head 
+
+mixin overviewBox(label, text, icon)
+  .overview-box__detail
+    svg.overview-box__icon
+      use(xlink:href=`/img/icons.svg#icon-${icon}`)
+    span.overview-box__label= label
+    span.overview-box__text= text
+
+block content
+  - const images = tour.images || []
+  - const dates = tour.startDates || []
+  - const guides = tour.guides || []
+  - const reviews = tour.reviews || []
+  - const firstDate = dates.length ? (dates[0].date || dates[0]) : null
+  - const nextDate = firstDate ? new Date(firstDate).toLocaleString('en-us', { month: 'long', year: 'numeric' }) : 'Date TBA'
+  - const location = (tour.startLocation && tour.startLocation.description) || 'Location TBA'
+
+  section.section-header
+    .header__hero
+      .header__hero-overlay &nbsp;
+      img.header__hero-img(
+        src=`/img/tours/${tour.imageCover || 'tour-1-cover.jpg'}`,
+        alt=`${tour.name}`
+      )
+
+    .heading-box
+      h1.heading-primary
+        span= `${tour.name} tour`
+      .heading-box__group
+        .heading-box__detail
+          svg.heading-box__icon
+            use(xlink:href='/img/icons.svg#icon-clock')
+          span.heading-box__text= `${tour.duration || 0} days`
+        .heading-box__detail
+          svg.heading-box__icon
+            use(xlink:href='/img/icons.svg#icon-map-pin')
+          span.heading-box__text= location
+
+  section.section-description
+    .overview-box
+      div
+        .overview-box__group
+          h2.heading-secondary.ma-bt-lg Quick facts
+          +overviewBox('Next date', nextDate, 'calendar')
+          +overviewBox('Difficulty', tour.difficulty || 'tour', 'trending-up')
+          +overviewBox('Participants', `${tour.maxGroupSize || 0} people`, 'user')
+          +overviewBox('Rating', `${tour.ratingsAverage || 4.5} / 5`, 'star')
+
+        if user
+          button.btn.btn--small.btn--like(
+            type='button',
+            data-tour-id=`${tour.id}`,
+            data-liked=isLiked ? 'true' : 'false'
+          )= isLiked ? '♥ Liked' : '♡ Like tour'
+
+        if guides.length
+          .overview-box__group
+            h2.heading-secondary.ma-bt-lg Your tour guides
+            each guide in guides
+              .overview-box__detail
+                img.overview-box__img(
+                  src=`/img/users/${guide.photo || 'default.jpg'}`,
+                  alt=`${guide.name || 'Guide'}`
+                )
+                - if (guide.role === 'lead-guide')
+                  span.overview-box__label Lead guide
+                - if (guide.role === 'guide')
+                  span.overview-box__label Tour guide
+                span.overview-box__text= guide.name || 'Tour guide'
+
+    .description-box
+      h2.heading-secondary.ma-bt-lg= `About ${tour.name} tour`
+      - const paragraphs = (tour.description || 'No description available.').split('\n')
+      each par in paragraphs
+        p.description__text= par
+
+  section.section-pictures
+    each img, i in images
+      .picture-box
+        img.picture-box__img(class=`picture-box__img--${i + 1}`, src=`/img/tours/${img}`, alt=`${tour.name} ${i + 1}`)
+
+  section.section-map
+    #map(data-locations=JSON.stringify(tour.locations || []))
+
+  section.section-reviews
+    .reviews
+      each review in reviews
+        +reviewCard(review)
+
+    if user
+      if canReview
+        .reviews__form-container
+          h2.heading-secondary.ma-bt-md Add your review
+          form.form.form--review(data-tour-id=`${tour.id}`)
+            .form__group
+              label.form__label(for='review') Your review
+              textarea#review.form__input(name='review', rows='4', required)
+            .form__group.ma-bt-md
+              label.form__label(for='rating') Rating
+              select#rating.form__input(name='rating', required)
+                option(value='5') 5 - Excellent
+                option(value='4') 4 - Very good
+                option(value='3') 3 - Good
+                option(value='2') 2 - Fair
+                option(value='1') 1 - Poor
+            .form__group
+              button.btn.btn--green(type='submit') Submit review
+      else if userReview
+        p.text-notice
+          | You have already reviewed this tour. Edit it from 
+          a(href='/my-reviews') My reviews
+          | .
+      else if !hasBooked
+        p.text-notice
+          | Book this tour to leave a review.
+
+  section.section-cta
+    if user
+      if hasBooked
+        .cta
+          .cta__img.cta__img--logo
+            img(src='/img/logo-white.png', alt='Natours logo')
+          img.cta__img.cta__img--1(src=`/img/tours/${images[1] || 'tour-1-cover.jpg'}`, alt='')
+          img.cta__img.cta__img--2(src=`/img/tours/${images[2] || 'tour-2-cover.jpg'}`, alt='')
+
+          .cta__content
+            h2.heading-secondary You are already booked!
+            p.cta__text You have booked this tour. We cannot wait to see you.
+            a.btn.btn--green.span-all-rows(href='/my-tours') View my bookings
+      else
+        .cta
+          .cta__img.cta__img--logo
+            img(src='/img/logo-white.png', alt='Natours logo')
+          img.cta__img.cta__img--1(src=`/img/tours/${images[1] || 'tour-1-cover.jpg'}`, alt='')
+          img.cta__img.cta__img--2(src=`/img/tours/${images[2] || 'tour-2-cover.jpg'}`, alt='')
+
+          .cta__content
+            h2.heading-secondary What are you waiting for?
+            p.cta__text= `${tour.duration || 0} days. 1 adventure. Infinite memories. Make it yours today!`
+
+            if availableDates.length
+              form.form--book-tour(data-tour-id=`${tour.id}`)
+                .form__group
+                  label.form__label(for='date') Choose a start date
+                  select#date.form__input(name='date', required)
+                    each entry in availableDates
+                      option(value=`${entry._id || entry.date}`)= new Date(entry.date || entry).toLocaleDateString('en-us', { weekday: 'short', month: 'long', day: 'numeric', year: 'numeric' })
+                button.btn.btn--green.span-all-rows(type='submit') Book tour now!
+                p.text-notice.text-notice--small
+                  | You will be redirected to Flutterwave to pay securely.
+            else
+              p.cta__text No dates are currently available. Please check back later.
+    else
+      .cta
+        .cta__img.cta__img--logo
+          img(src='/img/logo-white.png', alt='Natours logo')
+        img.cta__img.cta__img--1(src=`/img/tours/${images[1] || 'tour-1-cover.jpg'}`, alt='')
+        img.cta__img.cta__img--2(src=`/img/tours/${images[2] || 'tour-2-cover.jpg'}`, alt='')
+
+        .cta__content
+          h2.heading-secondary What are you waiting for?
+          p.cta__text= `${tour.duration || 0} days. 1 adventure. Infinite memories. Make it yours today!`
+          a.btn.btn--green.span-all-rows(href='/login') Log in to book tour

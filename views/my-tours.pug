@@ -1,0 +1,44 @@
+extends base
+
+block content
+  main.main
+    .card-container
+      if !bookings || !bookings.length
+        h2.heading-secondary.ma-bt-lg.content-empty
+          | You have no bookings yet.
+        p.content-empty
+          a.btn.btn--green.btn--small(href='/overview') Find a tour
+
+      each booking in bookings || []
+        - const tour = booking.tour || {}
+
+        .card
+          .card__header
+            .card__picture
+              .card__picture-overlay &nbsp;
+              img.card__picture-img(
+                src=`/img/tours/${tour.imageCover || 'tour-1-cover.jpg'}`,
+                alt=`${tour.name || 'Tour'}`
+              )
+            h3.heading-tertirary
+              span= tour.name || 'Tour'
+
+          .card__details
+            h4.card__sub-heading= `Booked for ${new Date(booking.date).toLocaleDateString('en-us', { weekday: 'short', month: 'long', day: 'numeric', year: 'numeric' })}`
+            p.card__text= `${booking.participants || 1} participant(s)`
+
+            .card__data
+              svg.card__icon
+                use(xlink:href='/img/icons.svg#icon-calendar')
+              span= new Date(booking.createdAt).toLocaleDateString('en-us')
+            .card__data
+              svg.card__icon
+                use(xlink:href='/img/icons.svg#icon-credit-card')
+              span= booking.paid ? (booking.paymentReference ? 'Paid via Flutterwave' : 'Paid') : 'Not paid'
+
+          .card__footer
+            p
+              span.card__footer-value= `$${booking.price || 0}`
+              |  
+              span.card__footer-text total
+            a.btn.btn--green.btn--small(href=`/tour/${tour.slug || tour.id}`) View tour

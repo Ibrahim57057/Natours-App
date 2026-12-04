@@ -1,0 +1,59 @@
+extends base
+
+block content
+  main.main.admin-page
+    h1.heading-secondary.ma-bt-lg Manage users
+
+    .admin-panel
+      h2.heading-secondary.ma-bt-md Add a new user
+      form.form.form--admin-create-user
+        .form__group
+          label.form__label(for='user-name') Name
+          input#user-name.form__input(type='text', name='name', required)
+        .form__group
+          label.form__label(for='user-email') Email
+          input#user-email.form__input(type='email', name='email', required)
+        .form__group
+          label.form__label(for='user-password') Password
+          input#user-password.form__input(type='password', name='password', minlength='8', required)
+        .form__group
+          label.form__label(for='user-password-confirm') Confirm password
+          input#user-password-confirm.form__input(type='password', name='passwordConfirm', minlength='8', required)
+        .form__group.ma-bt-md
+          label.form__label(for='user-role') Role
+          select#user-role.form__input(name='role')
+            option(value='user') User
+            option(value='guide') Guide
+            option(value='lead-guide') Lead guide
+            option(value='admin') Admin
+        .form__group
+          button.btn.btn--small.btn--green(type='submit') Create user
+
+    each user in users
+      .admin-panel
+        h2.heading-secondary.ma-bt-md= user.name
+        p.admin-meta= `${user.email} · ${user.role}${user.emailConfirmed ? ' · confirmed' : ' · not confirmed'}`
+
+        details
+          summary.admin-toggle Edit user
+          form.form.form--admin-edit-user(data-id=`${user.id}`)
+            .form__group
+              label.form__label Name
+              input.form__input(type='text', name='name', value=user.name, required)
+            .form__group
+              label.form__label Email
+              input.form__input(type='email', name='email', value=user.email, required)
+            .form__group.ma-bt-md
+              label.form__label Role
+              select.form__input(name='role')
+                option(value='user', selected=user.role === 'user') User
+                option(value='guide', selected=user.role === 'guide') Guide
+                option(value='lead-guide', selected=user.role === 'lead-guide') Lead guide
+                option(value='admin', selected=user.role === 'admin') Admin
+            .form__group
+              button.btn.btn--small.btn--green(type='submit') Save user
+
+        button.btn.btn--small.btn--red.btn--admin-delete.admin-delete(
+          type='button',
+          data-url=`/api/v1/users/${user.id}`
+        ) Delete user

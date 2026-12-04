@@ -1,0 +1,50 @@
+extends base
+
+block content
+  main.main.admin-page
+    h1.heading-secondary.ma-bt-lg Manage bookings
+
+    .admin-panel
+      h2.heading-secondary.ma-bt-md Add a booking (admin)
+      form.form.form--admin-create-booking
+        .form__group
+          label.form__label Tour
+          select.form__input(name='tour', required)
+            each tour in tours || []
+              option(value=`${tour.id}`)= tour.name
+        .form__group
+          label.form__label User
+          select.form__input(name='user', required)
+            each user in users || []
+              option(value=`${user.id}`)= `${user.name} (${user.email})`
+        .form__group
+          label.form__label Tour date
+          input.form__input(type='date', name='date', required)
+        .form__group.ma-bt-md
+          label.form__label Price
+          input.form__input(type='number', name='price', min='0', required)
+        .form__group
+          button.btn.btn--small.btn--green(type='submit') Create booking
+
+    each booking in bookings
+      - const tour = booking.tour || {}
+      - const person = booking.user || {}
+      .admin-panel
+        h2.heading-secondary.ma-bt-md= tour.name || 'Tour'
+        p.admin-meta
+          = `${person.name || 'User'} · ${new Date(booking.date).toLocaleDateString('en-us')} · $${booking.price} · ${booking.paid ? 'Paid' : 'Not paid'}${booking.paymentReference ? ' · Ref: ' + booking.paymentReference : ''}`
+
+        form.form.form--admin-edit-booking(data-id=`${booking.id}`)
+          .form__group
+            label.form__label Date
+            input.form__input(type='date', name='date', value=new Date(booking.date).toISOString().slice(0, 10))
+          .form__group.ma-bt-md
+            label.form__label
+              input(type='checkbox', name='paid', checked=booking.paid)
+              |  Paid
+          .form__group.form__actions
+            button.btn.btn--small.btn--green(type='submit') Save booking
+            button.btn.btn--small.btn--red.btn--admin-delete.admin-delete(
+              type='button',
+              data-url=`/api/v1/bookings/${booking.id}`
+            ) Delete booking

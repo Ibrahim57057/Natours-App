@@ -1,0 +1,53 @@
+extends base
+
+block content
+  main.main.admin-page
+    h1.heading-secondary.ma-bt-lg Manage reviews
+
+    .admin-panel
+      h2.heading-secondary.ma-bt-md Add a review (admin)
+      form.form.form--admin-create-review
+        .form__group
+          label.form__label Tour
+          select.form__input(name='tour', required)
+            each tour in tours || []
+              option(value=`${tour.id}`)= tour.name
+        .form__group
+          label.form__label User
+          select.form__input(name='user', required)
+            each user in users || []
+              option(value=`${user.id}`)= `${user.name} (${user.email})`
+        .form__group
+          label.form__label Review
+          textarea.form__input(name='review', rows='3', required)
+        .form__group.ma-bt-md
+          label.form__label Rating
+          select.form__input(name='rating')
+            option(value='5') 5 - Excellent
+            option(value='4') 4 - Very good
+            option(value='3') 3 - Good
+            option(value='2') 2 - Fair
+            option(value='1') 1 - Poor
+        .form__group
+          button.btn.btn--small.btn--green(type='submit') Create review
+
+    each review in reviews
+      .admin-panel
+        h2.heading-secondary.ma-bt-md= (review.tour && review.tour.name) || 'Tour'
+        p.admin-meta= `${(review.user && review.user.name) || 'User'} · ${review.rating}/5`
+
+        form.form.form--admin-edit-review(data-id=`${review.id}`)
+          .form__group
+            label.form__label Review
+            textarea.form__input(name='review', rows='3', required)= review.review
+          .form__group.ma-bt-md
+            label.form__label Rating
+            select.form__input(name='rating')
+              each star in [5, 4, 3, 2, 1]
+                option(value=star, selected=review.rating === star)= star
+          .form__group.form__actions
+            button.btn.btn--small.btn--green(type='submit') Save review
+            button.btn.btn--small.btn--red.btn--admin-delete.admin-delete(
+              type='button',
+              data-url=`/api/v1/reviews/${review.id}`
+            ) Delete review

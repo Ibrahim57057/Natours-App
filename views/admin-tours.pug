@@ -1,0 +1,95 @@
+extends base
+
+block content
+  main.main.admin-page
+    h1.heading-secondary.ma-bt-lg Manage tours
+
+    .admin-panel
+      h2.heading-secondary.ma-bt-md Add a new tour
+      form.form.form--admin-create-tour
+        .form__group
+          label.form__label(for='tour-name') Name
+          input#tour-name.form__input(type='text', name='name', required, minlength='10')
+        .form__group
+          label.form__label(for='tour-price') Price
+          input#tour-price.form__input(type='number', name='price', min='0', required)
+        .form__group
+          label.form__label(for='tour-duration') Duration (days)
+          input#tour-duration.form__input(type='number', name='duration', min='1', required)
+        .form__group
+          label.form__label(for='tour-group') Max group size
+          input#tour-group.form__input(type='number', name='maxGroupSize', min='1', required)
+        .form__group
+          label.form__label(for='tour-difficulty') Difficulty
+          select#tour-difficulty.form__input(name='difficulty')
+            option(value='easy') Easy
+            option(value='medium') Medium
+            option(value='difficult') Difficult
+        .form__group
+          label.form__label(for='tour-summary') Summary
+          input#tour-summary.form__input(type='text', name='summary')
+        .form__group.ma-bt-md
+          label.form__label(for='tour-description') Description
+          textarea#tour-description.form__input(name='description', rows='3', required)
+        .form__group
+          button.btn.btn--small.btn--green(type='submit') Create tour
+
+    each tour in tours
+      .admin-panel
+        h2.heading-secondary.ma-bt-md= tour.name
+        p.admin-meta= `${tour.difficulty || 'tour'} · ${tour.duration} days · $${tour.price} · max ${tour.maxGroupSize}`
+
+        details
+          summary.admin-toggle Edit tour
+          form.form.form--admin-edit-tour(data-id=`${tour.id}`)
+            .form__group
+              label.form__label Name
+              input.form__input(type='text', name='name', value=tour.name, required, minlength='10')
+            .form__group
+              label.form__label Price
+              input.form__input(type='number', name='price', value=tour.price, min='0', required)
+            .form__group
+              label.form__label Duration (days)
+              input.form__input(type='number', name='duration', value=tour.duration, min='1', required)
+            .form__group
+              label.form__label Max group size
+              input.form__input(type='number', name='maxGroupSize', value=tour.maxGroupSize, min='1', required)
+            .form__group
+              label.form__label Difficulty
+              select.form__input(name='difficulty')
+                option(value='easy', selected=tour.difficulty === 'easy') Easy
+                option(value='medium', selected=tour.difficulty === 'medium') Medium
+                option(value='difficult', selected=tour.difficulty === 'difficult') Difficult
+            .form__group
+              label.form__label Summary
+              input.form__input(type='text', name='summary', value=tour.summary || '')
+            .form__group.ma-bt-md
+              label.form__label Description
+              textarea.form__input(name='description', rows='3', required)= tour.description
+            .form__group
+              button.btn.btn--small.btn--green(type='submit') Save tour
+
+        h3.heading-secondary.ma-bt-md.admin-subheading Start dates
+        ul.admin-list
+          if !(tour.startDates || []).length
+            li No dates yet.
+          each entry in tour.startDates || []
+            li.admin-list__item
+              span= new Date(entry.date || entry).toLocaleDateString('en-us', { weekday: 'short', month: 'long', day: 'numeric', year: 'numeric' })
+              span= ` — ${entry.participants || 0}/${tour.maxGroupSize || 0} participants${entry.soldOut ? ' (sold out)' : ''}`
+              if entry._id
+                button.btn.btn--small.btn--red.btn--admin-delete.admin-delete(
+                  type='button',
+                  data-url=`/api/v1/tours/${tour.id}/dates/${entry._id}`
+                ) Remove date
+
+        form.form.form--admin-add-date.admin-form-row(data-id=`${tour.id}`)
+          .form__group
+            label.form__label Add a date
+            input.form__input(type='date', name='date', required)
+          button.btn.btn--small.btn--green(type='submit') Add date
+
+        button.btn.btn--small.btn--red.btn--admin-delete.admin-delete(
+          type='button',
+          data-url=`/api/v1/tours/${tour.id}`
+        ) Delete tour

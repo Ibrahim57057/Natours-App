@@ -1,0 +1,44 @@
+extends base
+
+block content
+  main.main
+    .user-view
+      .user-view__content
+        h2.heading-secondary.ma-bt-md My reviews
+
+        if !reviews.length
+          p You have not written any reviews yet.
+          p
+            a.btn.btn--green.btn--small(href='/overview') Find a tour to review
+
+        each review in reviews
+          - const tour = review.tour || {}
+          .reviews__form-container.my-review
+            h3.heading-tertirary.my-review__title
+              if tour.slug || tour.id
+                a(href=`/tour/${tour.slug || tour.id}`)= tour.name || 'Tour'
+              else
+                span= tour.name || 'Tour'
+
+            form.form.form--edit-review(data-review-id=`${review.id}`)
+              .form__group
+                label.form__label(for=`review-${review.id}`) Your review
+                textarea.form__input(
+                  id=`review-${review.id}`,
+                  name='review',
+                  rows='3',
+                  required
+                )= review.review
+
+              .form__group.ma-bt-md
+                label.form__label(for=`rating-${review.id}`) Rating
+                select.form__input(id=`rating-${review.id}`, name='rating')
+                  each star in [5, 4, 3, 2, 1]
+                    option(value=star, selected=review.rating === star)= `${star} - ${['Poor', 'Fair', 'Good', 'Very good', 'Excellent'][star - 1]}`
+
+              .form__group.form__actions
+                button.btn.btn--small.btn--green(type='submit') Save changes
+                button.btn.btn--small.btn--red.btn--delete-review(
+                  type='button',
+                  data-review-id=`${review.id}`
+                ) Delete review

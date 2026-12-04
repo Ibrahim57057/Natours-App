@@ -1,0 +1,44 @@
+extends base
+
+block content
+  main.main
+    .login-form
+      h2.heading-secondary.ma-bt-lg Log into your account
+
+      form.form.form--login
+        .form__group
+          label.form__label(for='email') Email address
+          input#email.form__input(
+            type='email',
+            placeholder='you@example.com',
+            required
+          )
+        .form__group.ma-bt-md
+          label.form__label(for='password') Password
+          input#password.form__input(
+            type='password',
+            placeholder='••••••••',
+            required,
+            minlength='8'
+          )
+        .form__group
+          button.btn.btn--green Login
+
+      form.form.form--twofactor
+        h3.heading-secondary.ma-bt-md Verify your login
+        p.form__helper We emailed you a 6-digit code.
+        .form__group.ma-bt-md
+          label.form__label(for='twofactor-code') Verification code
+          input#twofactor-code.form__input(
+            type='text',
+            inputmode='numeric',
+            autocomplete='one-time-code',
+            placeholder='123456',
+            maxlength='6'
+          )
+        .form__group
+          button.btn.btn--green Verify code
+
+      p.form__footer
+        | Don't have an account? 
+        a(href='/signup') Sign up
