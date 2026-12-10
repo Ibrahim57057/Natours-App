@@ -3,6 +3,11 @@ extends base
 include _reviewCard
 
 block append head 
+  link(
+    rel='stylesheet',
+    href='/vendor/leaflet/leaflet.css',
+    data-leaflet-css='local'
+  )
 
 mixin overviewBox(label, text, icon)
   .overview-box__detail
@@ -85,7 +90,10 @@ block content
         img.picture-box__img(class=`picture-box__img--${i + 1}`, src=`/img/tours/${img}`, alt=`${tour.name} ${i + 1}`)
 
   section.section-map
-    #map(data-locations=JSON.stringify(tour.locations || []))
+    #map(
+      data-locations=JSON.stringify(tour.locations || []),
+      data-start-location=JSON.stringify(tour.startLocation || null)
+    )
 
   section.section-reviews
     .reviews

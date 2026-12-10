@@ -573,6 +573,60 @@ body {
   box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.15) !important;
 }
 
+/* Leaflet map (used instead of Mapbox GL because it needs no API key). */
+.leaflet-container {
+  z-index: 1;
+  font-family: 'Lato', sans-serif;
+  background: #d7e4dd;
+}
+
+.leaflet-container a {
+  color: #28b487;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 5px;
+  -webkit-box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.15);
+  box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.15);
+}
+
+.leaflet-popup-content {
+  margin: 1.5rem;
+  text-align: center;
+  font-size: 1.4rem;
+  line-height: 1.5;
+}
+
+.leaflet-popup-tip {
+  -webkit-box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.15);
+  box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.15);
+}
+
+.leaflet-control-attribution {
+  font-size: 1rem;
+}
+
+.map-popup strong {
+  display: block;
+  font-size: 1.5rem;
+}
+
+.map-popup span {
+  display: block;
+  margin-top: 0.3rem;
+  color: #28b487;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.map-popup small {
+  display: block;
+  margin-top: 0.5rem;
+  color: #666;
+}
+
 .section-reviews {
   margin-top: calc(0px - var(--section-rotate));
   padding: calc(5rem + var(--section-rotate)) 0;
