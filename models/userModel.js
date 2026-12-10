@@ -43,14 +43,26 @@ const userSchema = new mongoose.Schema({
     },
   },
   passwordChangedAt: Date,
-  passwordResetToken: String,
-  passwordResetExpires: Date,
+  passwordResetToken: {
+    type: String,
+    select: false,
+  },
+  passwordResetExpires: {
+    type: Date,
+    select: false,
+  },
   emailConfirmed: {
     type: Boolean,
     default: true,
   },
-  emailConfirmToken: String,
-  emailConfirmExpires: Date,
+  emailConfirmToken: {
+    type: String,
+    select: false,
+  },
+  emailConfirmExpires: {
+    type: Date,
+    select: false,
+  },
   twoFactorEnabled: {
     type: Boolean,
     default: false,
@@ -136,7 +148,8 @@ userSchema.methods.createEmailConfirmToken = function () {
 };
 
 userSchema.methods.createTwoFactorCode = function () {
-  const code = String(Math.floor(100000 + Math.random() * 900000));
+  // crypto.randomInt is cryptographically secure; Math.random is not.
+  const code = String(crypto.randomInt(100000, 1000000));
 
   this.twoFactorCode = crypto.createHash('sha256').update(code).digest('hex');
   this.twoFactorCodeExpires = Date.now() + 10 * 60 * 1000;

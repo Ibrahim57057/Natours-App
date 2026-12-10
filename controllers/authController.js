@@ -294,6 +294,14 @@ exports.protect = catchAsync(async (req, res, next) => {
   }
   // 2) Verification token
   const decoded = await promisify(jwt.verify)(token, process.env.JWT_SECRET);
+
+  // A refresh token must never be accepted as an access token.
+  if (decoded.type === 'refresh') {
+    return next(
+      new AppError('Invalid token, please log in again', 401),
+    );
+  }
+
   // 3) Check if user still exists
   const currentUser = await User.findById(decoded.id);
   if (!currentUser) {
@@ -327,6 +335,10 @@ exports.isLoggedIn = async (req, res, next) => {
 
   try {
     const decoded = await promisify(jwt.verify)(token, process.env.JWT_SECRET);
+    if (decoded.type === 'refresh') {
+      res.locals.user = null;
+      return next();
+    }
     const currentUser = await User.findById(decoded.id);
 
     if (currentUser && !currentUser.changedPasswordAfter(decoded.iat)) {
@@ -364,8 +376,17 @@ exports.restrictTo = (...role) => {
 exports.forgetPassword = catchAsync(async (req, res, next) => {
   // 1) Get user based on the posted email
   const user = await User.findOne({ email: req.body.email });
+
+  // Always return the same response so this endpoint cannot be used to find
+  // out which email addresses have an account.
+  const genericResponse = () =>
+    res.status(200).json({
+      status: 'success',
+      message: 'If an account with that email exists, a reset link was sent.',
+    });
+
   if (!user) {
-    return next(new AppError('There is no user with email address.', 404));
+    return genericResponse();
   }
   // 2) Generate the random reset token
   const resetToken = user.createPasswordResetToken();
@@ -375,10 +396,7 @@ exports.forgetPassword = catchAsync(async (req, res, next) => {
   try {
     const resetURL = `${req.protocol}://${req.get('host')}/api/v1/users/resetPassword/${resetToken}`;
     await new Email(user, resetURL).sendPasswordReset();
-    res.status(200).json({
-      status: 'success',
-      message: 'Token sent to email!',
-    });
+    return genericResponse();
   } catch (err) {
     user.passwordResetToken = undefined;
     user.passwordResetExpires = undefined;

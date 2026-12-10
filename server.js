@@ -8,6 +8,24 @@ process.on('uncaughtException', (err) => {
 });
 
 dotenv.config({ path: './config.env' });
+
+// Fail loudly in production if a development-only setting is still in place.
+if (process.env.NODE_ENV === 'production') {
+  const warnings = [];
+  if (!process.env.JWT_SECRET || process.env.JWT_SECRET.length < 32) {
+    warnings.push('JWT_SECRET is missing or shorter than 32 characters.');
+  }
+  if ((process.env.FLW_SECRET_KEY || '').includes('_TEST')) {
+    warnings.push('FLW_SECRET_KEY is a Flutterwave TEST key, not a live key.');
+  }
+  if (!process.env.EMAIL_HOST) {
+    warnings.push(
+      'EMAIL_HOST is missing, so 2FA and password-reset emails will not be delivered.',
+    );
+  }
+  warnings.forEach((warning) => console.warn('SECURITY WARNING:', warning));
+}
+
 const app = require('./app');
 
 const DB = process.env.DATABASE.replace(

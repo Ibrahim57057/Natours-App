@@ -23,13 +23,9 @@ app.set('view engine', 'pug');
 app.set('views', path.join(__dirname, 'views'));
 
 // 1) GLOBAL MIDDLEWARE
-// Serving static files
-// app.use(express.static(`${__dirname}/public`));
-app.use(express.static(path.join(__dirname, 'public')));
-
-// Set security HTTP headers.
-// The tour map uses OpenStreetMap tiles, so allow those images while keeping
-// scripts locked to our own origin (Leaflet itself is served locally).
+// Security headers must come first so static files (CSS/JS/images) get them
+// too. When express.static is registered before helmet, it ends the request
+// and none of these headers are applied to the assets.
 app.use(
   helmet({
     contentSecurityPolicy: {
@@ -45,6 +41,14 @@ app.use(
   }),
 );
 
+// This app is normally reached through a proxy (ngrok in testing, Render/Heroku
+// in production). Trust exactly one hop so rate limiting and req.protocol use
+// the real client. Set TRUST_PROXY=false only if you expose the app directly.
+app.set('trust proxy', process.env.TRUST_PROXY === 'false' ? false : 1);
+
+// Serving static files
+app.use(express.static(path.join(__dirname, 'public')));
+
 // Development logging
 if (process.env.NODE_ENV === 'development') {
   app.use(morgan('dev'));
@@ -59,6 +63,21 @@ const limiter = rateLimit({
 });
 
 app.use('/api', limiter);
+
+// Extra protection for credential endpoints so passwords, 2FA codes and reset
+// links cannot be brute-forced. Development stays high so tests are not blocked.
+const authLimiter = rateLimit({
+  limit: process.env.NODE_ENV === 'production' ? 30 : 1000,
+  windowMs: 15 * 60 * 1000,
+  message: 'Too many attempts from this IP. Please try again in 15 minutes.',
+});
+
+app.use('/api/v1/users/login', authLimiter);
+app.use('/api/v1/users/signup', authLimiter);
+app.use('/api/v1/users/verify2fa', authLimiter);
+app.use('/api/v1/users/forgotPassword', authLimiter);
+app.use('/api/v1/users/resetPassword', authLimiter);
+app.use('/api/v1/users/refreshToken', authLimiter);
 
 // Body parser, reading data from body into req.body
 app.use(express.json({ limit: '10kb' }));
