@@ -28,8 +28,8 @@ app.set('views', path.join(__dirname, 'views'));
 app.use(express.static(path.join(__dirname, 'public')));
 
 // Set security HTTP headers.
-// The tour map uses CARTO tiles, so allow those images while keeping scripts
-// locked to our own origin (Leaflet itself is served locally).
+// The tour map uses OpenStreetMap tiles, so allow those images while keeping
+// scripts locked to our own origin (Leaflet itself is served locally).
 app.use(
   helmet({
     contentSecurityPolicy: {
@@ -38,8 +38,7 @@ app.use(
           "'self'",
           'data:',
           'blob:',
-          'https://*.basemaps.cartocdn.com',
-          'https://basemaps.cartocdn.com',
+          'https://tile.openstreetmap.de',
         ],
       },
     },

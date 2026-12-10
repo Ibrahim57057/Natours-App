@@ -350,18 +350,14 @@
       zoomControl: true,
     });
 
-    // OpenStreetMap's public tile server now returns "Access denied" for many
-    // deployments, so use CARTO's free Voyager basemap instead. It still uses
-    // OpenStreetMap data and does not require an API key.
-    L.tileLayer(
-      'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',
-      {
-        subdomains: 'abcd',
-        maxZoom: 20,
-        attribution:
-          '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>',
-      },
-    ).addTo(map);
+    // OpenStreetMap's main tile server and CARTO's basemaps now block or
+    // watermark requests without an API key. The German OpenStreetMap tile
+    // server still serves normal map tiles without a key, so use it here.
+    L.tileLayer('https://tile.openstreetmap.de/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution:
+        '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors',
+    }).addTo(map);
 
     var pinIcon = L.icon({
       iconUrl: '/img/pin.png',
