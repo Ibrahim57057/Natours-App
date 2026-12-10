@@ -1,7 +1,7 @@
 (function () {
-  // Leaflet + OpenStreetMap is used because it needs no API key. Leaflet is
-  // served from /public so the app's Content Security Policy can stay strict
-  // (script-src 'self'); only the map tiles come from OpenStreetMap.
+  // Leaflet is used because it needs no API key. Leaflet is served from
+  // /public so the app's Content Security Policy can stay strict
+  // (script-src 'self'); only the map tiles come from CARTO's free basemap.
   var LEAFLET_CSS = '/vendor/leaflet/leaflet.css';
   var LEAFLET_JS = '/vendor/leaflet/leaflet.js';
 
@@ -166,11 +166,18 @@
       zoomControl: true,
     });
 
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: 19,
-      attribution:
-        '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors',
-    }).addTo(map);
+    // OpenStreetMap's public tile server now returns "Access denied" for many
+    // deployments, so use CARTO's free Voyager basemap instead. It still uses
+    // OpenStreetMap data and does not require an API key.
+    L.tileLayer(
+      'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',
+      {
+        subdomains: 'abcd',
+        maxZoom: 20,
+        attribution:
+          '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>',
+      },
+    ).addTo(map);
 
     var pinIcon = L.icon({
       iconUrl: '/img/pin.png',
@@ -267,7 +274,7 @@
         }
       })
       .catch(function () {
-        // If the CDN is unavailable, keep the readable list of stops.
+        // If Leaflet cannot load, keep the readable list of stops.
         renderFallback(mapEl, stops);
       });
   }

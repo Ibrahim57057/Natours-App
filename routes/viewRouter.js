@@ -24,6 +24,10 @@ const ensureAdmin = (req, res, next) => {
 
 router.get('/', viewController.getOverview);
 router.get('/overview', viewController.getOverview);
+// Old static demo pages were moved out of /public. Send old bookmarks to the
+// real app instead of showing a broken Mapbox prototype.
+router.get('/overview.html', (req, res) => res.redirect('/'));
+router.get('/tour.html', (req, res) => res.redirect('/'));
 router.get('/tour/:slug', viewController.getTour);
 router.get('/login', viewController.getLoginForm);
 router.get('/signup', viewController.getSignupForm);
