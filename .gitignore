@@ -1,2 +1,31 @@
+# Dependencies
 node_modules/
+
+# Environment files and secrets
+.env
+.env.*
+config.env
 *.env
+*.pem
+*.key
+*.p12
+
+# Logs and local state
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+coverage/
+.nyc_output/
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Generated user uploads (keep the seeded default.jpg and user-1..20.jpg files)
+public/img/users/user-*-*.*
+
+# Generated source maps
+public/js/*.map
