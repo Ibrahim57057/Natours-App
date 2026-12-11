@@ -1,3 +1,10 @@
+// Safety guard: this suite creates and deletes data. It must never be pointed
+// at a production database or run with NODE_ENV=production.
+if (process.env.NODE_ENV === 'production') {
+  console.error('Refusing to run the destructive API test suite in production.');
+  process.exit(1);
+}
+
 const BASE = 'http://localhost:3000';
 
 let pass = 0;

@@ -6,6 +6,22 @@ const Review = require('../../models/reviewModel');
 const User = require('../../models/userModel');
 dotenv.config({ path: './config.env' });
 
+// Safety guard: `--delete` wipes tours, users and reviews. Block it unless the
+// caller explicitly opts in, and block every mode in production.
+const isDelete = process.argv[2] === '--delete';
+if (
+  process.env.NODE_ENV === 'production' ||
+  (isDelete && process.env.ALLOW_DB_DELETE !== 'true')
+) {
+  console.error(
+    'Refusing to run: --delete removes all tours, users and reviews.',
+  );
+  console.error(
+    'Set ALLOW_DB_DELETE=true only when pointed at a local/dev database.',
+  );
+  process.exit(1);
+}
+
 const DB = process.env.DATABASE.replace(
   '<db_password>',
   process.env.DATABASE_PASSWORD,

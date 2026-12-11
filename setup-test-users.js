@@ -3,6 +3,21 @@ const dotenv = require('dotenv');
 
 dotenv.config({ path: './config.env' });
 
+// Safety guard: this script creates accounts with a known password and deletes
+// data. It must never run against a production database.
+if (
+  process.env.NODE_ENV === 'production' ||
+  process.env.ALLOW_TEST_USER_SETUP !== 'true'
+) {
+  console.error(
+    'Refusing to run: this creates users with known passwords and removes data.',
+  );
+  console.error(
+    'Set ALLOW_TEST_USER_SETUP=true only when pointed at a local/dev database.',
+  );
+  process.exit(1);
+}
+
 const DB = process.env.DATABASE.replace(
   '<db_password>',
   process.env.DATABASE_PASSWORD,
