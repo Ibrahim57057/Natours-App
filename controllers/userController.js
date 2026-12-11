@@ -83,11 +83,25 @@ exports.resizeUserPhoto = catchAsync(async (req, res, next) => {
 
   req.file.filename = `${base}.jpeg`;
 
-  await sharp(req.file.buffer)
-    .resize(500, 500, { fit: 'cover' })
-    .toFormat('jpeg')
-    .jpeg({ quality: 90 })
-    .toFile(path.join(USERS_DIR, req.file.filename));
+  try {
+    await sharp(req.file.buffer)
+      .resize(500, 500, { fit: 'cover' })
+      .toFormat('jpeg')
+      .jpeg({ quality: 90 })
+      .toFile(path.join(USERS_DIR, req.file.filename));
+  } catch (err) {
+    // Never expose decoder internals or store a corrupt file. A malformed or
+    // unsupported upload is a client error, not a server failure.
+    await fs.promises
+      .unlink(path.join(USERS_DIR, req.file.filename))
+      .catch(() => {});
+    return next(
+      new AppError(
+        'That image could not be processed. Please upload a valid JPG, PNG, WebP, GIF or AVIF file.',
+        400,
+      ),
+    );
+  }
 
   next();
 });

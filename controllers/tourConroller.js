@@ -1,3 +1,4 @@
+const path = require('path');
 const multer = require('multer');
 const Tour = require('../models/tourModel');
 const catchAsync = require('../utils/catchAsyunc');
@@ -43,24 +44,38 @@ exports.resizeTourImages = catchAsync(async (req, res, next) => {
 
   // 1. cover image
   req.body.imageCover = `tour-${req.params.id}-${Date.now()}-cover.jpeg`;
-  await sharp(req.files.imageCover[0].buffer)
-    .resize(2000, 1333)
-    .toFormat('jpeg')
-    .jpeg({ quality: 90 })
-    .toFile(`public/img/tours/${req.body.imageCover}`);
-  // 2. Images
   req.body.images = [];
-  await Promise.all(
-    req.files.images.map(async (file, i) => {
-      const filename = `tour-${req.params.id}-${Date.now()}-${i + 1}.jpeg`;
-      await sharp(file.buffer)
-        .resize(2000, 1333)
-        .toFormat('jpeg')
-        .jpeg({ quality: 90 })
-        .toFile(`public/img/tours/${filename}`);
-      req.body.images.push(filename);
-    }),
-  );
+
+  const toursDir = path.join(__dirname, '..', 'public', 'img', 'tours');
+
+  try {
+    await sharp(req.files.imageCover[0].buffer)
+      .resize(2000, 1333)
+      .toFormat('jpeg')
+      .jpeg({ quality: 90 })
+      .toFile(path.join(toursDir, req.body.imageCover));
+
+    // 2. Images
+    await Promise.all(
+      req.files.images.map(async (file, i) => {
+        const filename = `tour-${req.params.id}-${Date.now()}-${i + 1}.jpeg`;
+        await sharp(file.buffer)
+          .resize(2000, 1333)
+          .toFormat('jpeg')
+          .jpeg({ quality: 90 })
+          .toFile(path.join(toursDir, filename));
+        req.body.images.push(filename);
+      }),
+    );
+  } catch (err) {
+    return next(
+      new AppError(
+        'One of the images could not be processed. Please upload valid JPG, PNG, WebP, GIF or AVIF files.',
+        400,
+      ),
+    );
+  }
+
   next();
 });
 

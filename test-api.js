@@ -66,7 +66,7 @@ async function login(email, password) {
 
   // Profile photo upload: send a tiny PNG and confirm the account page uses it.
   const tinyPng = Buffer.from(
-    'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==',
+    'iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAYAAACp8Z5+AAAACXBIWXMAAAPoAAAD6AG1e1JrAAAAEklEQVQImWMwTvv/HxkzkC4AAGmHKXELyvY8AAAAAElFTkSuQmCC',
     'base64',
   );
   const photoForm = new FormData();

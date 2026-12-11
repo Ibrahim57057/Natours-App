@@ -54,6 +54,14 @@ module.exports = class Email {
     const transport = this.newTransport();
 
     if (!transport) {
+      // Never print reset links or 2FA codes in production logs. Failing loudly
+      // is safer than leaking account-recovery secrets to whoever can read logs.
+      if (process.env.NODE_ENV === 'production') {
+        throw new Error(
+          'Email transport is not configured. Set EMAIL_HOST and credentials.',
+        );
+      }
+
       // Helpful in development: the link/code is printed to the console.
       console.log(
         `[email] ${subject} | to: ${this.to} | link: ${this.url || '-'} | code: ${

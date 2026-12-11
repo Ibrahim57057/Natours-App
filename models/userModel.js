@@ -90,7 +90,9 @@ const userSchema = new mongoose.Schema({
 
 userSchema.pre('save', async function () {
   if (!this.isModified('password')) return;
-  if (this.password.startsWith('$2')) return;
+  // Always hash. Skipping hashing for values that merely look like bcrypt
+  // hashes (they start with "$2") would let a crafted password be stored in
+  // plain text.
   this.password = await bcrypt.hash(this.password, 12);
   this.passwordConfirm = undefined;
 });
