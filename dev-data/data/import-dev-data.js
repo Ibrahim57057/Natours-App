@@ -1,10 +1,13 @@
 const fs = require('fs');
 const mongoose = require('mongoose');
 const dotenv = require('dotenv');
+
+dotenv.config({ path: './config.env' });
+
+const { connectDatabase } = require('../../utils/database');
 const Tour = require('../../models/tourModel');
 const Review = require('../../models/reviewModel');
 const User = require('../../models/userModel');
-dotenv.config({ path: './config.env' });
 
 // Safety guard: `--delete` wipes tours, users and reviews. Block it unless the
 // caller explicitly opts in, and block every mode in production.
@@ -22,48 +25,45 @@ if (
   process.exit(1);
 }
 
-const DB = process.env.DATABASE.replace(
-  '<db_password>',
-  process.env.DATABASE_PASSWORD,
-);
+const readJson = (name) =>
+  JSON.parse(fs.readFileSync(`${__dirname}/${name}`, 'utf-8'));
 
-mongoose.connect(DB).then(() => console.log('DB connection successful!'));
-// console.log(process.env);
-
-// READ JSON FIle
-const tours = JSON.parse(fs.readFileSync(`${__dirname}/tours.json`, 'utf-8'));
-const users = JSON.parse(fs.readFileSync(`${__dirname}/users.json`, 'utf-8'));
-const reviews = JSON.parse(fs.readFileSync(`${__dirname}/reviews.json`, 'utf-8'));
-
-// Import data into DB
 const importData = async () => {
   try {
-    await Tour.create(tours);
-    await User.create(users, { validateBeforeSave: false });
-    await Review.create(reviews);
+    await connectDatabase();
+    await Tour.create(readJson('tours.json'));
+    await User.create(readJson('users.json'), { validateBeforeSave: false });
+    await Review.create(readJson('reviews.json'));
     console.log('Data successfully loaded');
   } catch (err) {
-    console.log(err);
+    console.error('Import failed:', err);
+    process.exitCode = 1;
+  } finally {
+    await mongoose.disconnect();
   }
-  process.exit();
 };
 
-//Delete All the Data From DB
 const deleteData = async () => {
   try {
+    await connectDatabase();
     await Tour.deleteMany();
     await User.deleteMany();
     await Review.deleteMany();
     console.log('Data successfully deleted!');
   } catch (err) {
-    console.log(err);
+    console.error('Delete failed:', err);
+    process.exitCode = 1;
+  } finally {
+    await mongoose.disconnect();
   }
-  process.exit();
 };
 
 if (process.argv[2] === '--import') {
   importData();
 } else if (process.argv[2] === '--delete') {
   deleteData();
+} else {
+  console.log(
+    'Usage: node dev-data/data/import-dev-data.js --import | --delete',
+  );
 }
-console.log(process.argv);

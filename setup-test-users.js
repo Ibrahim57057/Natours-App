@@ -3,6 +3,8 @@ const dotenv = require('dotenv');
 
 dotenv.config({ path: './config.env' });
 
+const { connectDatabase } = require('./utils/database');
+
 // Safety guard: this script creates accounts with a known password and deletes
 // data. It must never run against a production database.
 if (
@@ -18,17 +20,12 @@ if (
   process.exit(1);
 }
 
-const DB = process.env.DATABASE.replace(
-  '<db_password>',
-  process.env.DATABASE_PASSWORD,
-);
-
 const User = require('./models/userModel');
 const Booking = require('./models/bookingModel');
 const Review = require('./models/reviewModel');
 
 (async () => {
-  await mongoose.connect(DB);
+  await connectDatabase();
 
   await User.deleteMany({
     email: { $in: ['user@natours.test', 'admin@natours.test'] },

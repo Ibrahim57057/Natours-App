@@ -1,14 +1,14 @@
 {
   "name": "natours",
   "version": "1.0.0",
-  "description": "learning node, express and mangoDB",
+  "description": "Natours tour booking app built with Node.js, Express and MongoDB",
   "license": "ISC",
   "author": "Ismail Taiwo",
   "type": "commonjs",
   "main": "app.js",
   "scripts": {
     "start": "nodemon server.js",
-    "start:prod": "cross-env NODE_ENV=production node server.js",
+    "start:prod": "node server.js",
     "debug": "nodemon --inspect-brk server.js"
   },
   "dependencies": {
@@ -32,7 +32,6 @@
     "xss-clean": "^0.1.4"
   },
   "devDependencies": {
-    "cross-env": "^10.1.0",
     "eslint": "^8.57.1",
     "eslint-config-airbnb": "^19.0.4",
     "eslint-config-prettier": "^10.1.8",
@@ -41,6 +40,7 @@
     "eslint-plugin-node": "^11.1.0",
     "eslint-plugin-prettier": "^5.5.6",
     "eslint-plugin-react": "^7.37.5",
+    "nodemon": "^3.1.14",
     "prettier": "^3.9.6"
   }
 }

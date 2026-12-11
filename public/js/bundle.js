@@ -3,7 +3,7 @@
    Plain ES5-friendly JavaScript, loaded from views/base.pug.
    ============================================================ */
 
-/* alerts.js */
+/* Alerts */
 (function () {
   function showAlert(type, msg) {
     document.querySelectorAll('.alert').forEach(function (el) {
@@ -67,7 +67,7 @@
   window.api = api;
 })();
 
-/* login.js */
+/* Login / logout */
 (function () {
   var twoFactorEmail = null;
 
@@ -148,7 +148,7 @@
   window.signup = signup;
 })();
 
-/* updateSettings.js */
+/* Account settings */
 (function () {
   async function updateSettings(data, type) {
     try {
@@ -181,7 +181,7 @@
   window.updateSettings = updateSettings;
 })();
 
-/* mapbox.js */
+/* Tour map (Leaflet) */
 (function () {
   // Leaflet is used because it needs no API key. Leaflet is served from
   // /public so the app's Content Security Policy can stay strict
