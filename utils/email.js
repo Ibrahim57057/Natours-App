@@ -32,8 +32,10 @@ module.exports = class Email {
       port: Number(process.env.EMAIL_PORT) || 25,
       secure: Number(process.env.EMAIL_PORT) === 465,
       auth: {
-        user: process.env.EMAIL_USERNAME,
-        pass: process.env.EMAIL_PASSWORD,
+        user: (process.env.EMAIL_USERNAME || '').trim(),
+        // Gmail shows app passwords in groups of four ("abcd efgh ijkl mnop").
+        // The SMTP server expects them without spaces, so remove any.
+        pass: (process.env.EMAIL_PASSWORD || '').replace(/\s+/g, ''),
       },
       // Never let a slow/unreachable mail server hang a request (for example
       // during signup or two-factor login) for minutes.
